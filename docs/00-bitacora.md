@@ -54,4 +54,14 @@ las evidencias utiles; evita frases generales como "he trabajado en Proxmox".
 - Incidencias y solucion o estado pendiente: Una captura se subió con el nombre `.png.png` y no se veía; la subí bien y borré la mala. Hay que vigilar el espacio del PC, porque el VDI puede crecer hasta 80 GB y solo quedan 71 GB libres.
 - Siguiente paso: actualizar la ficha, el inventario y el diseño de red con los datos reales y empezar la plantilla Linux (fase 5).
 
+## Sesion 06 - 24/11/2026
+
+- Objetivo: revisar quién puede administrar el nodo (fase 4, punto 3).
+- Acciones realizadas: Miré las cuentas, los grupos, los permisos y el estado del firewall. Creé la cuenta `alumno-lectura@pve` y el rol `AulaLectura` (solo `Sys.Audit`), se lo di sobre el nodo, probé qué podía hacer y luego se lo quité.
+- Decisiones y motivos: Di el permiso solo sobre `/nodes/pve-drubio` y sin propagar, para que no tuviera acceso a nada más. Dejé la cuenta y el rol creados pero sin permisos.
+- Pruebas y resultados: Con el rol, `status` funciona y `syslog` da 403. Sin el rol, `status` también da 403. El firewall está desactivado.
+- Documentos o evidencias: [Instalación y configuración base](03-instalacion-proxmox.md).
+- Incidencias y solucion o estado pendiente: Al principio la pestaña Red del navegador no mostraba la petición con el 403. Era porque había que recargar con la pestaña abierta y con el filtro en "Todos".
+- Siguiente paso: hacer el punto 4 de la fase 4, el reparto de recursos.
+
 [Volver al indice](../README.md)
