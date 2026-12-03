@@ -1,6 +1,7 @@
 # Proyecto Intermodular: nodo Proxmox individual
 
 Alumno/a: Daniel Rubio
+
 URL GitHub: https://github.com/danixnode/pi-proxmox-danielrubio
 
 ## Objetivo
