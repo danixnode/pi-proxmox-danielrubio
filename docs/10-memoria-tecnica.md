@@ -36,7 +36,7 @@ Uso dos redes. `vmbr0` sale a Internet por el NAT de VirtualBox (10.0.2.15, gate
 
 ## Instalacion y configuracion de Proxmox
 
-Tengo Proxmox VE 9.2.2 en la VM `pve-rubio` (4 vCPU, 8 GB de RAM y disco de 80 GB), con el nodo `pve-drubio`. Activé la virtualización anidada en VirtualBox y dentro del nodo existe `/dev/kvm`, así que podré crear máquinas KVM. El disco está con LVM: `local` guarda ISO y plantillas, `local-lvm` guarda los discos de las máquinas y `copias-pi` es para las copias. Cambié los repositorios de pago por el no-subscription y ahora `apt update` funciona sin errores. Lo que queda abierto es probar una máquina KVM de verdad y vigilar el espacio del PC, porque el disco de la VM puede crecer hasta 80 GB y solo quedan 71 libres.
+Tengo Proxmox VE 9.2.2 en la VM `pve-rubio` (4 vCPU, 8 GB de RAM y disco de 80 GB), con el nodo `pve-drubio`. Activé la virtualización anidada en VirtualBox y dentro del nodo existe `/dev/kvm`, así que podré crear máquinas KVM. El disco está con LVM: `local` guarda ISO y plantillas, `local-lvm` guarda los discos de las máquinas y `copias-pi` es para las copias, todo en el mismo disco. Cambié los repositorios de pago por el no-subscription y ahora `apt update` funciona sin errores. El nodo lo administro solo con `root@pam`, y probé con una cuenta limitada (`alumno-lectura@pve`, rol `AulaLectura`) que los permisos funcionan: con el rol podía mirar el nodo y sin él no. Para las máquinas reservo 2 GB al nodo, 2 vCPU y 2 GB a srv-aso y 1 vCPU y 1 GB a cli-linux, y quedan unos 2,8 GB de margen en el nodo y unos 7 GiB libres en el PC. Lo que queda abierto es probar una máquina KVM de verdad y vigilar el disco del PC, porque el de la VM puede crecer hasta 80 GB y solo quedan 71 libres.
 
 [Procedimiento](03-instalacion-proxmox.md)
 
@@ -76,7 +76,8 @@ Pendiente.
 - Separé la salida a Internet (NAT) de la red del laboratorio (solo anfitrión) para no tocar la red del instituto.
 - Instalé con ext4 y LVM, que es lo que viene por defecto.
 - Quité los repositorios enterprise porque son de pago y daban error.
-- El nodo se llama `pve-drubio` y la VM `pve-rubio`, porque al instalar puse otro nombre del que tenía en el diseño.
+- Administro el nodo solo con `root@pam`. La cuenta de prueba `alumno-lectura@pve` se queda creada pero sin permisos.
+- Reservo recursos para el nodo y el PC en vez de dárselo todo a las máquinas, para poder administrar Proxmox mientras funcionan.
 
 [Bitacora](00-bitacora.md)
 
