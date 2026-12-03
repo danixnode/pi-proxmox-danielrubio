@@ -52,7 +52,7 @@ las evidencias utiles; evita frases generales como "he trabajado en Proxmox".
 - Pruebas y resultados: `copias-pi` sale activo, el nodo resuelve `deb.debian.org` y `apt update` ya funciona sin errores.
 - Documentos o evidencias: [Instalación y configuración base](03-instalacion-proxmox.md).
 - Incidencias y solucion o estado pendiente: Una captura se subió con el nombre `.png.png` y no se veía; la subí bien y borré la mala. Hay que vigilar el espacio del PC, porque el VDI puede crecer hasta 80 GB y solo quedan 71 GB libres.
-- Siguiente paso: actualizar la ficha, el inventario y el diseño de red con los datos reales y empezar la plantilla Linux (fase 5).
+- Siguiente paso: hacer los puntos 3 y 4 de la fase 4.
 
 ## Sesion 06 - 24/11/2026
 
