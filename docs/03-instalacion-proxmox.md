@@ -345,8 +345,45 @@ La cuenta `alumno-lectura@pve` y el rol `AulaLectura` siguen creados pero sin ni
 
 `pve-firewall status` da `disabled/running`: el servicio está en marcha pero el firewall de Proxmox no está activado, así que no filtra nada. No es obligatorio en la práctica. El laboratorio queda aislado por la propia red: el panel solo se abre desde mi PC por la red solo anfitrión, y por el NAT de VirtualBox el nodo puede salir a Internet, pero desde fuera no se puede entrar.
 
+### 4. Reparto de recursos
+
+Partí del reparto del inventario y lo ajusté con lo que medí ya con Proxmox instalado.
+
+En el PC de clase, con la VM de Proxmox encendida:
+
+    nproc
+    free -h
+
+![Recursos del PC](../evidencias/capturas-o-salidas/s07-recursos-pc.png)
+
+En el nodo, sin ninguna máquina encendida:
+
+    nproc
+    free -h
+    pvesm status
+
+![Recursos del nodo](../evidencias/capturas-o-salidas/s07-recursos-nodo.png)
+
+El PC tiene 8 hilos y 15 GiB de RAM, y con Proxmox encendido le quedan 6,9 GiB disponibles. El nodo tiene 4 vCPU y 7,8 GiB, y sin máquinas Proxmox solo gasta 1,5 GiB. En disco, `local-lvm` tiene 29,9 GiB libres para los discos de las máquinas, y `local` y `copias-pi` comparten 23,6 GiB libres porque están en el mismo sitio. La swap no la cuento como RAM.
+
+| Elemento | CPU/vCPU | RAM | Disco o almacenamiento | Motivo del reparto |
+|---|---|---|---|---|
+| Nodo Proxmox | 4 vCPU, compartidas con las máquinas | 2 GB reservados | Sistema en `local` (23,6 GiB libres) | Sin máquinas gasta 1,5 GiB, así que con 2 GB el panel y la consola van bien aunque estén las dos máquinas encendidas |
+| srv-aso | 2 vCPU | 2 GB | 10 GB en `local-lvm` | Es el servidor del servicio y el que más va a trabajar |
+| cli-linux | 1 vCPU | 1 GB | 8 GB en `local-lvm` | Solo sirve para probar el servicio desde fuera |
+| Plantillas, ISO, copias y margen | No aplica | Unos 2,8 GB libres | Plantilla de 8 GB en `local-lvm`, ISO y copias en `local` y `copias-pi` | Margen para crear la plantilla, clonar y hacer copias en las siguientes fases |
+| PC de clase (anfitrión) | 4 hilos | 6,9 GiB disponibles | 71 GB libres | Que LliureX, VirtualBox y el navegador no se queden sin recursos |
+
+Comprobación de que cabe:
+
+- RAM del nodo: 2 + 2 + 1 = 5 GB de 7,8 GiB, y quedan unos 2,8 GB de margen.
+- Disco en `local-lvm`: 10 + 8 + 8 de la plantilla = 26 GB de 29,9 GiB. Como es LVM-thin, cada disco solo ocupa lo que se usa de verdad, así que el margen real será mayor.
+- CPU: 2 + 1 = 3 vCPU de las 4 del nodo. Las vCPU se comparten, así que el nodo puede seguir funcionando aunque trabajen las dos máquinas.
+
+No gasto todos los recursos: la idea es poder administrar el nodo mientras srv-aso y cli-linux están funcionando.
+
 ### Conclusión de la fase 4
 
-El panel es accesible desde el PC, la red es la del diseño, el nodo resuelve nombres y descarga del repositorio, y tengo los almacenamientos listos, incluido `copias-pi` para las copias. Lo que queda vigilar es el espacio del disco del PC.
+El panel se abre desde el PC, la red es la del diseño, el nodo resuelve nombres y descarga del repositorio, y los almacenamientos están listos, con `copias-pi` para las copias. Solo administro con `root@pam`, y he probado con una cuenta limitada cómo funcionan los permisos. El reparto de recursos deja margen al nodo y al PC para seguir con la plantilla. Lo que tengo que vigilar es el disco del PC, porque el de la VM puede crecer hasta 80 GB y quedan 71 libres.
 
 [Volver al indice](../README.md)
