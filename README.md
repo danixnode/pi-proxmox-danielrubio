@@ -35,7 +35,7 @@ Virtualizada: Proxmox VE dentro de una máquina virtual de VirtualBox, en mi PC 
 - [x] Inventario
 - [X] Diagrama de red
 - [x] Instalacion Proxmox
-- [x] Configuracion base del nodo (puntos 1 y 2)
+- [x] Configuracion base del nodo
 - [ ] Plantilla Linux
 - [ ] VMs/LXC
 - [ ] Servicio ASO
