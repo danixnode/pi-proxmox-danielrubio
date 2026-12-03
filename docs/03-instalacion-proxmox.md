@@ -274,6 +274,77 @@ Después `apt update` ya descarga de Debian y de `download.proxmox.com` sin erro
 
 El aviso amarillo del panel solo dice que el repositorio no-subscription no es para producción.
 
+### 3. Quién puede administrar el nodo
+
+#### Cuentas y permisos
+
+Primero miré qué cuentas había en Centro de datos → Permisos → Usuarios y en Permisos, y lo comprobé desde la consola:
+
+    pveum user list
+    pveum group list
+    pveum acl list
+    pve-firewall status
+
+![Usuarios](../evidencias/capturas-o-salidas/s06-usuarios.png)
+
+![Permisos](../evidencias/capturas-o-salidas/s06-permisos.png)
+
+![Cuentas en consola](../evidencias/capturas-o-salidas/s06-cuentas-consola.png)
+
+Solo estaba `root@pam`, que es el root del Debian sobre el que va Proxmox. No hay grupos ni permisos asignados, porque root lo puede hacer todo sin necesitar ninguno. No es una cuenta limitada.
+
+#### Prueba de una cuenta limitada
+
+Para ver cómo funcionan los permisos creé una cuenta que solo puede mirar el estado del nodo.
+
+1. Creé la cuenta `alumno-lectura` en el dominio `pve`, sin grupo y sin permisos.
+
+![Crear usuario](../evidencias/capturas-o-salidas/s06-usuario-crear.png)
+
+2. Entré con ella en una ventana privada. Podía iniciar sesión, pero no veía el resumen del nodo.
+
+![Sin permisos](../evidencias/capturas-o-salidas/s06-lectura-sin-permiso.png)
+
+3. Creé el rol `AulaLectura` solo con `Sys.Audit`, que sirve para mirar pero no para cambiar nada.
+
+![Crear rol](../evidencias/capturas-o-salidas/s06-rol.png)
+
+4. Le di ese rol a la cuenta solo sobre mi nodo (`/nodes/pve-drubio`), sin propagar. Al volver a entrar ya veía el resumen del nodo.
+
+![Permiso asignado](../evidencias/capturas-o-salidas/s06-permiso-asignado.png)
+
+![Con permisos](../evidencias/capturas-o-salidas/s06-lectura-con-permiso.png)
+
+5. Con esa cuenta abrí dos direcciones de la API del nodo en el navegador: `status`, que necesita `Sys.Audit`, y `syslog`, que necesita `Sys.Syslog`.
+
+![status permitido](../evidencias/capturas-o-salidas/s06-api-status.png)
+
+![syslog denegado](../evidencias/capturas-o-salidas/s06-api-syslog.png)
+
+6. Quité el permiso y volví a abrir `status`.
+
+![status sin permiso](../evidencias/capturas-o-salidas/s06-api-sin-permiso.png)
+
+| Cuenta y situación | Prueba | Resultado previsto | Resultado obtenido y explicación |
+|---|---|---|---|
+| `alumno-lectura@pve`, sin permisos | Iniciar sesión | Permitido, sin acceso al estado del nodo | Entra, pero en el nodo solo ve Buscar, Historial de tareas y Suscripción |
+| Con `AulaLectura` en el nodo | Consultar `status` | Permitido | Devuelve los datos del nodo: memoria, CPU, kernel y versión |
+| Con `AulaLectura` en el nodo | Consultar `syslog` | Denegado, HTTP 403 | 403, `Permission check failed (/nodes/pve-drubio, Sys.Syslog)`: el rol no tiene ese permiso |
+| Tras quitar el permiso | Consultar `status` | Denegado, HTTP 403 | 403, `Permission check failed (/nodes/pve-drubio, Sys.Audit)`: la cuenta sigue existiendo, pero ya no puede mirar el nodo |
+
+#### Cómo queda
+
+| Cuenta | Dónde se utiliza | Rol o permisos | Ámbito | Para qué la necesito |
+|---|---|---|---|---|
+| `root@pam` | Panel de Proxmox y consola | Administración completa | Todo el nodo | Instalar, configurar y recuperar el nodo |
+| `alumno-lectura@pve` | Panel de Proxmox | Ninguno ahora (tuvo `AulaLectura`, solo `Sys.Audit`) | Tuvo `/nodes/pve-drubio` | Prueba de acceso limitado |
+
+La cuenta `alumno-lectura@pve` y el rol `AulaLectura` siguen creados pero sin ningún permiso, así que esa cuenta no puede hacer nada en el nodo. Los dejo por si se vuelven a usar. Las contraseñas no salen en las capturas ni en el repositorio.
+
+#### Firewall y aislamiento
+
+`pve-firewall status` da `disabled/running`: el servicio está en marcha pero el firewall de Proxmox no está activado, así que no filtra nada. No es obligatorio en la práctica. El laboratorio queda aislado por la propia red: el panel solo se abre desde mi PC por la red solo anfitrión, y por el NAT de VirtualBox el nodo puede salir a Internet, pero desde fuera no se puede entrar.
+
 ### Conclusión de la fase 4
 
 El panel es accesible desde el PC, la red es la del diseño, el nodo resuelve nombres y descarga del repositorio, y tengo los almacenamientos listos, incluido `copias-pi` para las copias. Lo que queda vigilar es el espacio del disco del PC.
