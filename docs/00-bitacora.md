@@ -64,4 +64,14 @@ las evidencias utiles; evita frases generales como "he trabajado en Proxmox".
 - Incidencias y solucion o estado pendiente: Al principio la pestaña Red del navegador no mostraba la petición con el 403. Era porque había que recargar con la pestaña abierta y con el filtro en "Todos".
 - Siguiente paso: hacer el punto 4 de la fase 4, el reparto de recursos.
 
+## Sesion 07 - 01/12/2026
+
+- Objetivo: ajustar el reparto de recursos (fase 4, punto 4).
+- Acciones realizadas: Medí la CPU y la RAM del PC de clase con la VM encendida, y la CPU, la RAM y el espacio del nodo sin máquinas. Con eso hice la tabla de recursos.
+- Decisiones y motivos: Reservo 2 GB para el nodo, 2 vCPU y 2 GB para srv-aso, y 1 vCPU y 1 GB para cli-linux. Así quedan unos 2,8 GB de margen en el nodo y unos 7 GiB libres en el PC.
+- Pruebas y resultados: Proxmox sin máquinas gasta 1,5 GiB, `local-lvm` tiene 29,9 GiB libres y al PC le quedan 6,9 GiB disponibles con la VM encendida.
+- Documentos o evidencias: [Instalación y configuración base](03-instalacion-proxmox.md).
+- Incidencias y solucion o estado pendiente: Ninguna. Queda vigilar el disco del PC.
+- Siguiente paso: empezar la plantilla Linux (fase 5).
+
 [Volver al indice](../README.md)
