@@ -126,7 +126,7 @@ Salida de `hostnamectl`, `ip -br addr`, `pveversion` y `df -h`. He tapado Machin
 ## Incidencias
 
 - **vmbr1 mal escrita.** Puse la IP como `192.168.65.10` sin el `/24` y escribí `bride` en vez de `bridge`, y `vmbr1` no cogía IP. Lo corregí y reinicié la red con `systemctl restart networking`.
-- **Nombre del nodo.** La máquina de VirtualBox se llama `pve-rubio`, pero el nodo se quedó como `pve-drubio`. Tengo que igualarlo en el diseño de red de la fase 2.
+- **Nombre del nodo.** El nodo se llama `pve-drubio`.
 - **Pendiente.** Arrancar una máquina KVM de verdad dentro de Proxmox. Si no fuera posible, usaría LXC, validándolo antes con el profesor.
 
 ## Conclusion
@@ -135,7 +135,7 @@ Proxmox VE 9.2.2 está instalado en VirtualBox y entro al panel desde mi PC en `
 
 ## Fase 4: Configuración base del nodo
 
-De esta fase hago los puntos 1 y 2: revisar dónde se guarda cada cosa y comprobar que la red coincide con mi diseño.
+En esta fase reviso dónde se guarda cada cosa, compruebo que la red coincide con mi diseño, miro quién puede administrar el nodo y ajusto el reparto de recursos.
 
 ### 1. Dónde se guardará cada cosa
 
